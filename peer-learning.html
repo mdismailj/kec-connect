@@ -6,46 +6,55 @@
   <title>Peer Learning Hub | KEC CONNECT</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kec-style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    body { font-family: 'Inter', sans-serif; background: #f1f5f9; color: #1e293b; }
-    h1, h2, h3, h4, h5 { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .hub-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03); margin-bottom: 1.5rem; }
-    .pod-card { border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; border-radius: 12px; padding: 1rem; background: #f8fafc; margin-bottom: 0.9rem; }
-    .doubt-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.1rem; background: #ffffff; margin-bottom: 1rem; }
-    .answer-box { background: #f8fafc; border-left: 3px solid #10b981; padding: 0.65rem 0.9rem; border-radius: 6px; margin-top: 0.5rem; font-size: 0.88rem; }
-    .role-badge-student { background: #dbeafe; color: #1e40af; }
-    .role-badge-senior { background: #fef3c7; color: #92400e; }
-    .role-badge-faculty { background: #dcfce7; color: #166534; }
-  </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
+<nav class="navbar navbar-expand-lg kec-navbar sticky-top py-3">
   <div class="container">
-    <a class="navbar-brand fw-bold text-dark" href="home.html">
-      <i class="fa-solid fa-people-group text-primary me-2"></i>KEC CONNECT <span class="badge bg-success ms-1">PEER LEARNING</span>
+    <a class="navbar-brand fw-bold text-dark d-flex align-items-center gap-2 text-decoration-none" href="home.html">
+      <span class="brand-mark"><i class="fa-solid fa-people-group"></i></span>
+      <span>
+        <span class="d-block lh-1">KEC CONNECT <span class="badge bg-success ms-1" style="font-size: 0.65rem;">PEER HUB</span></span>
+        <span class="brand-subtitle">Collaborative Study Network</span>
+      </span>
     </a>
-    <div class="d-flex align-items-center gap-2">
-      <a href="home.html" class="btn btn-outline-primary btn-sm fw-semibold">Home</a>
-      <a href="academics.html" class="btn btn-outline-secondary btn-sm fw-semibold">Regulations & Portions</a>
-      <button class="btn btn-danger btn-sm fw-semibold" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button>
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#peerNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="peerNav">
+      <ul class="navbar-nav kec-nav-links mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="peer-learning.html">Peer Learning</a></li>
+        <li class="nav-item"><a class="nav-link" href="academics.html">Regulations &amp; Portions</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">My Profile &amp; Directory</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Coordinators</a></li>
+      </ul>
+      <button class="btn btn-outline-danger btn-sm fw-semibold px-3" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+      </button>
     </div>
   </div>
 </nav>
 
-<div class="container my-4">
-  <div class="p-4 rounded-4 text-white mb-4 shadow-sm" style="background: linear-gradient(135deg, #0f172a, #1d4ed8);">
-    <h3 class="text-white fw-bold mb-1">Peer-to-Peer Collaborative Learning Hub</h3>
+<section class="kec-hero-banner py-4 mb-4">
+  <div class="container py-2">
+    <span class="gateway-pill mb-2"><i class="fa-solid fa-sparkles text-warning"></i> Live KEC Study Network</span>
+    <h2 class="text-white fw-bold mb-1">Peer-to-Peer Collaborative Learning Hub</h2>
     <p class="small text-white-50 mb-0">Teach what you know, learn what you need. Host live study pods or solve peer doubts across KEC departments.</p>
   </div>
+</section>
 
+<div class="container pb-5 kec-animate">
   <div class="row g-4">
     <div class="col-lg-5">
-      <div class="hub-card">
-        <h5 class="fw-bold mb-3"><i class="fa-solid fa-chalkboard-user text-primary me-2"></i>Host a Peer Study Pod</h5>
-        <form id="pod-form" class="mb-4">
+      <div class="hub-card p-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h5 class="fw-bold mb-0"><i class="fa-solid fa-chalkboard-user text-primary me-2"></i>Host a Peer Study Pod</h5>
+          <span class="badge bg-primary bg-opacity-10 text-primary">Live Pods</span>
+        </div>
+        <form id="pod-form" class="mb-4 bg-light p-3 rounded-4 border">
           <div class="mb-2">
             <input type="text" id="pod-topic" class="form-control form-control-sm" placeholder="Topic (e.g., Linear Algebra Eigenvalues)" required>
           </div>
@@ -77,9 +86,12 @@
     </div>
 
     <div class="col-lg-7">
-      <div class="hub-card">
-        <h5 class="fw-bold mb-3"><i class="fa-solid fa-comments text-success me-2"></i>Peer Doubt-Solving Forum</h5>
-        <form id="doubt-form" class="bg-light p-3 rounded-3 border mb-4">
+      <div class="hub-card p-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h5 class="fw-bold mb-0"><i class="fa-solid fa-comments text-success me-2"></i>Peer Doubt-Solving Forum</h5>
+          <span class="badge bg-success bg-opacity-10 text-success">Q&amp;A Thread</span>
+        </div>
+        <form id="doubt-form" class="bg-light p-3 rounded-4 border mb-4">
           <div class="row g-2 mb-2">
             <div class="col-md-8">
               <input type="text" id="doubt-title" class="form-control form-control-sm" placeholder="Ask a question..." required>
@@ -89,7 +101,9 @@
             </div>
           </div>
           <textarea id="doubt-details" rows="2" class="form-control form-control-sm mb-2" placeholder="Explain where you are stuck..." required></textarea>
-          <button type="submit" class="btn btn-success btn-sm fw-semibold">Post Doubt to Peers</button>
+          <button type="submit" class="btn btn-success btn-sm fw-semibold px-3">
+            <i class="fa-solid fa-paper-plane me-1"></i> Post Doubt to Peers
+          </button>
         </form>
 
         <h6 class="fw-bold text-uppercase text-muted small mb-3">Recent Peer Discussions</h6>
@@ -99,6 +113,14 @@
   </div>
 </div>
 
+<footer class="kec-footer">
+  <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+    <div>&copy; 2026 <strong class="text-white">KEC CONNECT</strong> • Peer Learning Hub</div>
+    <div><a href="home.html">Back to Home Portal</a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="supabase-config.js"></script>
 <script>
   let currentProfile = null;
